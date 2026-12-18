@@ -42,6 +42,7 @@ a{color:inherit}
 .hero{background:var(--graphite);color:var(--sky);position:relative;padding:28px 20px 90px;overflow:hidden}
 .nav{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;font-size:12px;letter-spacing:.04em}
 .nav a{text-decoration:none;opacity:.85;transition:.2s}
+.nav a.on{opacity:1;color:#fff;font-weight:700}
 .nav a:hover{opacity:1;color:var(--gold)}
 .hero h1{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(36px,13vw,150px);color:var(--rose);text-align:center;letter-spacing:-.04em;line-height:1;margin-top:30px;position:relative;z-index:3}
 .desk{position:relative;width:min(440px,92%);margin:62px auto 0;height:490px}
@@ -200,14 +201,17 @@ a.vcard:hover{transform:translateY(-5px)}
 .vcard .play{display:none;position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:#232323b3;color:var(--cream);align-items:center;justify-content:center;font-size:13px}
 .vcard.paused .play{display:flex}
 
-.xblock{background:#fff;border:1px solid #0000001a;border-radius:20px;padding:26px;margin-bottom:24px}
-.xblock h3{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(18px,3vw,24px);margin-bottom:4px}
+#xlist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+@media(max-width:760px){#xlist{grid-template-columns:1fr}}
+.xblock{background:#fff;border:1px solid #0000001a;border-radius:20px;padding:16px;min-width:0}
+.xblock h3{font-family:Unbounded,sans-serif;font-weight:500;font-size:16px;line-height:1.3;min-height:2.6em;margin-bottom:4px}
 .xblock .meta{font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.65;margin-bottom:10px}
 .xblock p{font-size:14px;max-width:680px}
-.xphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:18px}
-.xphotos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in;transition:.25s}
+.xphotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.xphotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in;transition:.25s}
+.xphotos img:first-child{grid-column:1/-1}
 .xphotos img:hover{transform:scale(1.02)}
-@media(max-width:640px){.xblock{padding:20px 16px}.xphotos{grid-template-columns:repeat(2,1fr);gap:8px}}
+@media(max-width:760px){.xblock h3{min-height:0}}
 
 .gsub{font-family:Unbounded,sans-serif;font-weight:500;font-size:16px;margin:30px 0 14px}
 .gcovers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -261,7 +265,7 @@ footer{background:var(--graphite);color:var(--sky);padding:22px 40px;font-size:1
 <header class="hero" id="top">
   <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
   <nav class="nav">
-    <a href="#work" data-tab="about">About Me</a>
+    <a class="on" href="#work" data-tab="about">About Me</a>
     <a href="#work" data-tab="edu">Education</a>
     <a href="#work" data-tab="projects">Projects</a>
   </nav>
@@ -333,7 +337,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<b class="hi">$1</b>');
 const $=id=>document.getElementById(id);
 const tabs=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')];
-function show(id){tabs.forEach(t=>t.classList.toggle('on',t.dataset.tab===id));panels.forEach(p=>p.classList.toggle('on',p.id===id));syncStats()}
+function show(id){tabs.forEach(t=>t.classList.toggle('on',t.dataset.tab===id));panels.forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.tab===id));syncStats()}
 function syncStats(){$('stats').hidden=$('projects').classList.contains('on')&&$('cats').hidden}
 tabs.forEach(t=>t.onclick=()=>show(t.dataset.tab));
 document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>show(a.dataset.tab));
@@ -414,7 +418,7 @@ function renderVideos(V){
   });
 }
 function renderExpo(X){
-  $('xT').textContent=X.title||'Exhibitions & Trade Shows';$('xP').textContent=X.text||'';
+  $('xT').textContent=X.title||'Exhibitions';$('xP').textContent=X.text||'';
   $('xlist').innerHTML=(X.items||[]).map((it,i)=>{
     const meta=[it.date,it.place].filter(Boolean).join(' · ');
     return `<article class="xblock"><h3>${esc(it.name||'')}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:''}${it.text?`<p>${esc(it.text)}</p>`:''}${(it.photos&&it.photos.length)?`<div class="xphotos" data-x="${i}">${it.photos.map((u,j)=>`<img loading="lazy" src="${esc(u)}" alt="${esc(it.name||'')} — photo ${j+1}" data-j="${j}">`).join('')}</div>`:'<p class="empty" style="margin-top:14px">Photos coming soon.</p>'}</article>`}).join('');

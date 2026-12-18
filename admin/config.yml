@@ -126,7 +126,7 @@ collections:
               - {label: "Обложка (статичная картинка до загрузки видео, 360×640)", name: poster, widget: image, required: false, media_folder: /assets/videos, public_folder: /assets/videos}
               - {label: "Ссылка на оригинальную публикацию (Instagram / TikTok)", name: url, widget: string, required: false}
       - name: exhibitions
-        label: "Выставки (Exhibitions & Trade Shows)"
+        label: "Выставки (Exhibitions)"
         file: content/exhibitions.json
         fields:
           - {label: "Заголовок страницы", name: title, widget: string}

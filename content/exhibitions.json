@@ -1,20 +1,33 @@
 {
- "title": "Exhibitions & Trade Shows",
- "text": "Participation in beauty industry exhibitions and professional trade shows.",
+ "title": "Exhibitions",
+ "text": "Participation in beauty industry exhibitions.",
  "items": [
   {
-   "name": "Cosmobeauty Seoul",
+   "name": "Cosmobeauty Seoul 2026",
    "date": "",
    "place": "",
    "text": "",
-   "photos": []
+   "photos": [
+    "/assets/exhibitions/cosmobeauty-seoul-2026.jpg"
+   ]
   },
   {
-   "name": "InterCHARM Korea",
+   "name": "K-Beauty Expo Korea 2026",
    "date": "",
    "place": "",
    "text": "",
-   "photos": []
+   "photos": [
+    "/assets/exhibitions/k-beauty-expo-2026.jpg"
+   ]
+  },
+  {
+   "name": "InterCHARM Korea 2026",
+   "date": "",
+   "place": "",
+   "text": "",
+   "photos": [
+    "/assets/exhibitions/intercharm-korea-2026.jpg"
+   ]
   }
  ]
 }
