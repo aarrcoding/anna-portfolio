@@ -61,7 +61,7 @@ collections:
               - {label: "Метка", name: label, widget: string}
               - {label: "Заголовок", name: title, widget: string}
               - {label: "Описание", name: text, widget: text}
-              - {label: "Ссылка (пусто = просто карточка; amazon / reels / guides / exhibitions = внутренняя страница; https://… = внешняя ссылка в новой вкладке)", name: link, widget: string, required: false}
+              - {label: "Ссылка (пусто = просто карточка; amazon / reels / guides / promo / exhibitions = внутренняя страница; https://… = внешняя ссылка в новой вкладке)", name: link, widget: string, required: false}
               - {label: "Надпись внизу", name: action, widget: string}
           - label: "Цифры"
             name: stats
@@ -107,6 +107,14 @@ collections:
         fields:
           - {label: "Заголовок страницы", name: title, widget: string}
           - {label: "Описание", name: text, widget: text}
+          - {label: "Подпись про аккаунты", name: note, widget: text, required: false}
+          - label: "Аккаунты (кнопки-ссылки)"
+            name: accounts
+            widget: list
+            required: false
+            fields:
+              - {label: "Текст", name: label, widget: string}
+              - {label: "Ссылка", name: url, widget: string}
           - label: "Видео (порядок меняется перетаскиванием, удалить — корзина у элемента)"
             name: videos
             widget: list
@@ -141,3 +149,10 @@ collections:
           - {label: "Описание", name: text, widget: text}
           - {label: "Обложки гайдов (порядок меняется перетаскиванием)", name: covers, widget: list, required: false, field: {label: "Картинка", name: v, widget: image, media_folder: /assets/guides, public_folder: /assets/guides}}
           - {label: "Страницы со сценариями", name: pages, widget: list, required: false, field: {label: "Картинка", name: v, widget: image, media_folder: /assets/guides, public_folder: /assets/guides}}
+      - name: promo
+        label: "Product Promo Videos"
+        file: content/promo.json
+        fields:
+          - {label: "Заголовок страницы", name: title, widget: string}
+          - {label: "Описание", name: text, widget: text}
+          - {label: "Кадры из видео (порядок меняется перетаскиванием)", name: images, widget: list, required: false, field: {label: "Картинка", name: v, widget: image, media_folder: /assets/promo, public_folder: /assets/promo}}

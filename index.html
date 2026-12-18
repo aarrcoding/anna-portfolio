@@ -218,6 +218,13 @@ a.vcard:hover{transform:translateY(-5px)}
 .gpages img:hover{transform:translateY(-4px);box-shadow:0 12px 26px #0002}
 @media(max-width:760px){.gcovers{grid-template-columns:repeat(2,1fr);gap:10px}.gpages{grid-template-columns:1fr;gap:12px}}
 
+.rnote{background:#fff;border:1px solid #0000001a;border-radius:20px;padding:22px 24px;margin-bottom:24px}
+.rnote p{font-size:15px;font-weight:700;max-width:640px}
+.rnote .contacts{margin-top:14px}
+.rnote[hidden]{display:none}
+.pimgs{display:grid;gap:18px}
+.pimgs img{width:100%;display:block;border-radius:14px;border:1px solid #0000001a;cursor:zoom-in}
+
 .lb{position:fixed;inset:0;background:#232323f2;z-index:60;display:none;align-items:center;justify-content:center;padding:56px 14px}
 .lb.on{display:flex}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
@@ -299,13 +306,18 @@ footer{background:var(--graphite);color:var(--sky);padding:22px 40px;font-size:1
   </div>
   <div id="reels" hidden>
     <button class="back" data-back>← all projects</button>
-    <h2 class="script" id="rT"></h2><p class="lead" id="rP"></p><div class="vgrid" id="vgrid"></div>
+    <h2 class="script" id="rT"></h2><p class="lead" id="rP"></p>
+    <div class="rnote" id="rnote" hidden><p id="rN"></p><div class="contacts" id="raccs"></div></div><div class="vgrid" id="vgrid"></div>
   </div>
   <div id="guides" hidden>
     <button class="back" data-back>← all projects</button>
     <h2 class="script" id="gT"></h2><p class="lead" id="gP"></p>
     <h3 class="gsub">Guide covers</h3><div class="gcovers" id="gcovers"></div>
     <h3 class="gsub">Video flow &amp; scripts</h3><div class="gpages" id="gpages"></div>
+  </div>
+  <div id="promo" hidden>
+    <button class="back" data-back>← all projects</button>
+    <h2 class="script" id="mT"></h2><p class="lead" id="mP"></p><div class="pimgs" id="pimgs"></div>
   </div>
   <div id="expo" hidden>
     <button class="back" data-back>← all projects</button>
@@ -348,7 +360,7 @@ function closeM(){modal.classList.remove('on');document.body.style.overflow=''}
 modal.querySelector('.mclose').onclick=closeM;
 modal.onclick=e=>{if(e.target===modal)closeM()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-const cats=$('cats'),VIEWS={amazon:$('amazon'),reels:$('reels'),guides:$('guides'),exhibitions:$('expo')};
+const cats=$('cats'),VIEWS={amazon:$('amazon'),reels:$('reels'),guides:$('guides'),promo:$('promo'),exhibitions:$('expo')};
 function setView(v){cats.hidden=!!VIEWS[v];Object.keys(VIEWS).forEach(k=>VIEWS[k].hidden=k!==v);syncStats()}
 function openView(v){show('projects');setView(v);history.pushState(null,'','#'+v);window.scrollTo({top:$('work').offsetTop,behavior:'smooth'})}
 function closeView(){setView(null);history.pushState(null,'','#work');window.scrollTo({top:$('work').offsetTop,behavior:'smooth'})}
@@ -384,7 +396,9 @@ const vio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEa
 function renderVideos(V){
   $('rT').textContent=V.title||'Reels & TikTok';$('rP').textContent=V.text||'';
   const list=(V.videos||[]).filter(v=>v.cloud||v.src);
-  if(!list.length){$('vgrid').outerHTML='<p class="empty" id="vgrid">Videos coming soon.</p>';return}
+  const accs=V.accounts||[];$('rnote').hidden=!(V.note||accs.length);$('rN').textContent=V.note||'';
+  $('raccs').innerHTML=accs.map(a=>`<a class="pill" href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.label)} ↗</a>`).join('');
+  if(!list.length){$('vgrid').outerHTML=accs.length?'<div id="vgrid"></div>':'<p class="empty" id="vgrid">Videos coming soon.</p>';return}
   $('vgrid').innerHTML='';
   list.forEach(d=>{
     const c=document.createElement(d.url?'a':'div');c.className='vcard paused';
@@ -413,6 +427,11 @@ function renderGuides(G){
   $('gcovers').innerHTML=imgs(G.covers||[],0);$('gpages').innerHTML=imgs(G.pages||[],(G.covers||[]).length);
   ['gcovers','gpages'].forEach(id=>{const el=$(id);el.previousElementSibling.hidden=!el.children.length;el.onclick=e=>{const t=e.target.closest('img');if(t)openLB(all,+t.dataset.j)}});
 }
+function renderPromo(M){
+  $('mT').textContent=M.title||'Product Promo Videos';$('mP').textContent=M.text||'';
+  const im=M.images||[];$('pimgs').innerHTML=im.map((u,j)=>`<img loading="lazy" src="${esc(u)}" alt="Promo video frame ${j+1}" data-j="${j}">`).join('');
+  $('pimgs').onclick=e=>{const t=e.target.closest('img');if(t)openLB(im,+t.dataset.j)};
+}
 function renderStore(s){
   if(!s||(!s.title&&!s.text))return;
   $('store').hidden=false;$('storeT').textContent=s.title||'';$('storeP').textContent=s.text||'';
@@ -424,7 +443,7 @@ bg.onclick=()=>{const o=nv.classList.toggle('on');bg.classList.toggle('on',o);bg
 nv.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('on');bg.classList.remove('on')}));
 
 function items(a){return (a||[]).map(e=>`<div class="item ${esc(e.color||'')}"><h3>${esc(e.title)}</h3>${e.meta?`<div class="meta">${esc(e.meta)}</div>`:''}<p>${esc(e.text||'')}</p></div>`).join('')}
-function render(S,P,V,X,G){
+function render(S,P,V,X,G,M){
   document.title=S.name+' — Portfolio';
   const T={hello:S.hello,name:S.name,year:S.year,ctitle:S.contact.title,ctext:S.contact.text,fl:S.footer_left,fr:S.footer_right};
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]||'');
@@ -448,7 +467,7 @@ function render(S,P,V,X,G){
   $('stats').innerHTML=S.stats.map(s=>`<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
   $('cbtn').textContent=S.contact.button;
   if(S.contact.button_url){$('cbtn').href=S.contact.button_url;$('cbtn').target='_blank';$('cbtn').rel='noopener noreferrer'}else $('cbtn').href='mailto:'+S.contact.email;
-  renderStore(P.store);renderVideos(V);renderExpo(X);renderGuides(G);route();
+  renderStore(P.store);renderVideos(V);renderExpo(X);renderGuides(G);renderPromo(M);route();
   DATA=P.products;$('grid').innerHTML='';
   DATA.forEach((d,i)=>{
     const b=document.createElement('button');b.className='pcard';
@@ -459,6 +478,6 @@ function render(S,P,V,X,G){
 }
 // пути из редактора начинаются с "/"; делаем их относительными, чтобы сайт работал и в подпапке (GitHub Pages)
 const J=u=>fetch(u).then(r=>r.text()).then(t=>JSON.parse(t,(k,v)=>typeof v==='string'&&/^\/(assets|projects)\//.test(v)?v.slice(1):v));
-Promise.all([J('content/site.json'),J('content/products.json'),J('content/videos.json'),J('content/exhibitions.json'),J('content/guides.json')]).then(([S,P,V,X,G])=>render(S,P,V,X,G)).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Failed to load content: '+e+'</p>')});
+Promise.all([J('content/site.json'),J('content/products.json'),J('content/videos.json'),J('content/exhibitions.json'),J('content/guides.json'),J('content/promo.json')]).then(([S,P,V,X,G,M])=>render(S,P,V,X,G,M)).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Failed to load content: '+e+'</p>')});
 </script>
 </body></html>

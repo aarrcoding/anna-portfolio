@@ -1,5 +1,20 @@
 {
  "title": "Reels & TikTok",
  "text": "Short-form video content for social media, including concept development, filming, editing, and product promotion.",
+ "note": "All videos, posts and current Highlights design published on these accounts since July 2025 were created by me.",
+ "accounts": [
+  {
+   "label": "Instagram @bueno_cis",
+   "url": "https://www.instagram.com/bueno_cis/"
+  },
+  {
+   "label": "Instagram @bueno.official",
+   "url": "https://www.instagram.com/bueno.official/"
+  },
+  {
+   "label": "TikTok @buenoskincare",
+   "url": "https://www.tiktok.com/@buenoskincare"
+  }
+ ],
  "videos": []
 }
