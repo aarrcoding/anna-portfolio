@@ -93,14 +93,14 @@ h2.script{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:70
 /* ---------- ABOUT ---------- */
 .about{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}
 @media(max-width:760px){.about{grid-template-columns:1fr}}
-.frame{position:relative;background:var(--rose);padding:6px;transform:rotate(-3deg);box-shadow:0 10px 24px #0002;max-width:260px}
+.frame{position:relative;background:var(--rose);padding:6px;transform:rotate(-3deg);max-width:260px}
 .frame img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .frame 
 .about p{margin-bottom:14px;max-width:560px}
 .about b.hi{background:linear-gradient(transparent 60%,var(--gold) 60%)}
 .contacts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.pill{background:var(--sky);border:1.5px solid var(--graphite);border-radius:999px;padding:8px 18px;font-size:13px;text-decoration:none;transition:.2s}
-.pill:hover{background:var(--graphite);color:var(--cream)}
+.pill{background:var(--rose);color:#fff;border:0;border-radius:999px;padding:9px 19px;font-size:13px;text-decoration:none;transition:.2s}
+.pill:hover{background:var(--blue-dark)}
 
 hr.soft{border:0;border-top:1px solid #0001;margin:48px 0}
 
@@ -117,7 +117,7 @@ hr.soft{border:0;border-top:1px solid #0001;margin:48px 0}
 .two h3{font-family:Unbounded,sans-serif;font-weight:500;font-size:20px;color:var(--blue-dark);margin-bottom:10px}
 .two li{list-style:none;font-size:14px;padding:3px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border-radius:999px;padding:5px 14px;font-size:13px;background:var(--graphite);color:var(--cream)}
+.chip{border-radius:999px;padding:5px 14px;font-size:13px;background:var(--rose);color:#fff}
 
 
 /* ---------- TIMELINE / EDU ---------- */
@@ -181,9 +181,45 @@ hr.soft{border:0;border-top:1px solid #0001;margin:48px 0}
 .pcard:nth-child(n){background:#fff!important}
 
 
+/* ---------- INNER VIEWS ---------- */
+.case{background:var(--graphite);color:var(--cream);border-radius:26px;padding:40px 36px;margin:6px 0 40px}
+.case small{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--gold)}
+.case h3{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(24px,4.6vw,42px);line-height:1.1;letter-spacing:-.02em;color:var(--rose);margin:10px 0 14px}
+.case p{max-width:640px;font-size:15px}
+.case-imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:30px}
+.case-imgs img{width:100%;display:block;border-radius:12px;cursor:zoom-in;background:var(--graphite-2)}
+.case-imgs img:first-child{grid-column:1/-1}
+@media(max-width:640px){.case{padding:28px 20px;border-radius:20px}}
+.empty{font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.6}
+
+.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:1023px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:599px){.vgrid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.vcard{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--graphite-2) center/cover no-repeat;transition:.3s}
+a.vcard:hover{transform:translateY(-5px)}
+.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.vcard .play{display:none;position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:#232323b3;color:var(--cream);align-items:center;justify-content:center;font-size:13px}
+.vcard.paused .play{display:flex}
+
+.xblock{background:#fff;border:1px solid #0000001a;border-radius:20px;padding:26px;margin-bottom:24px}
+.xblock h3{font-family:Unbounded,sans-serif;font-weight:500;font-size:clamp(18px,3vw,24px);margin-bottom:4px}
+.xblock .meta{font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.65;margin-bottom:10px}
+.xblock p{font-size:14px;max-width:680px}
+.xphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:18px}
+.xphotos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;cursor:zoom-in;transition:.25s}
+.xphotos img:hover{transform:scale(1.02)}
+@media(max-width:640px){.xblock{padding:20px 16px}.xphotos{grid-template-columns:repeat(2,1fr);gap:8px}}
+
+.lb{position:fixed;inset:0;background:#232323f2;z-index:60;display:none;align-items:center;justify-content:center;padding:56px 14px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb button{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:var(--cream);color:var(--graphite);font-size:22px;cursor:pointer;line-height:1}
+.lbx{top:12px;right:12px}.lbp{left:12px;top:50%;transform:translateY(-50%)}.lbn{right:12px;top:50%;transform:translateY(-50%)}
+.lb.one .lbp,.lb.one .lbn{display:none}
+
 /* ---------- STATS ---------- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding:0 56px 56px}
-@media(max-width:640px){.stats{padding:0 22px 40px}}
+@media(max-width:640px){.stats{padding:0 22px 40px}.stat:last-child:nth-child(odd){grid-column:1/-1}}
 .stat{background:var(--graphite);color:var(--cream);border-radius:20px;padding:22px;text-align:center}
 
 .stat b{display:block;font-family:Unbounded,sans-serif;font-weight:500;font-size:34px}
@@ -246,8 +282,18 @@ footer{background:var(--graphite);color:var(--sky);padding:22px 40px;font-size:1
 <section class="panel" id="projects">
   <div id="cats"><h2 class="script">projects</h2><div class="cgrid" id="cgrid"></div></div>
   <div id="amazon" hidden>
-    <button class="back" id="back">← all projects</button>
-    <h2 class="script">amazon</h2><p class="lead" id="lead"></p><div class="grid" id="grid"></div>
+    <button class="back" data-back>← all projects</button>
+    <h2 class="script">amazon</h2>
+    <section class="case" id="store" hidden><small>FEATURED CASE</small><h3 id="storeT"></h3><p id="storeP"></p><div class="case-imgs" id="storeImgs"></div></section>
+    <p class="lead" id="lead"></p><div class="grid" id="grid"></div>
+  </div>
+  <div id="reels" hidden>
+    <button class="back" data-back>← all projects</button>
+    <h2 class="script" id="rT"></h2><p class="lead" id="rP"></p><div class="vgrid" id="vgrid"></div>
+  </div>
+  <div id="expo" hidden>
+    <button class="back" data-back>← all projects</button>
+    <h2 class="script" id="xT"></h2><p class="lead" id="xP"></p><div id="xlist"></div>
   </div>
 </section>
 <div class="stats" id="stats"></div>
@@ -285,15 +331,75 @@ function closeM(){modal.classList.remove('on');document.body.style.overflow=''}
 modal.querySelector('.mclose').onclick=closeM;
 modal.onclick=e=>{if(e.target===modal)closeM()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-const cats=$('cats'),amz=$('amazon');
-function openAmazon(){cats.hidden=true;amz.hidden=false;window.scrollTo({top:$('work').offsetTop,behavior:'smooth'})}
-$('back').onclick=()=>{amz.hidden=true;cats.hidden=false};
+const cats=$('cats'),VIEWS={amazon:$('amazon'),reels:$('reels'),exhibitions:$('expo')};
+function setView(v){cats.hidden=!!VIEWS[v];Object.keys(VIEWS).forEach(k=>VIEWS[k].hidden=k!==v)}
+function openView(v){show('projects');setView(v);history.pushState(null,'','#'+v);window.scrollTo({top:$('work').offsetTop,behavior:'smooth'})}
+function closeView(){setView(null);history.pushState(null,'','#work');window.scrollTo({top:$('work').offsetTop,behavior:'smooth'})}
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=closeView);
+function route(){const h=location.hash.slice(1);if(VIEWS[h]){show('projects');setView(h)}else setView(null)}
+addEventListener('popstate',route);
+
+/* lightbox */
+const lb=document.createElement('div');lb.className='lb';
+lb.innerHTML='<button class="lbx" aria-label="Close">✕</button><button class="lbp" aria-label="Previous">‹</button><img alt=""><button class="lbn" aria-label="Next">›</button>';
+document.body.appendChild(lb);
+let LB=[],li=0;const lbi=lb.querySelector('img');
+function lbShow(){lbi.src=LB[li]}
+function openLB(list,i){LB=list;li=i;lb.classList.toggle('one',list.length<2);lbShow();lb.classList.add('on');document.body.style.overflow='hidden'}
+function closeLB(){lb.classList.remove('on');lbi.removeAttribute('src');document.body.style.overflow=''}
+function stepLB(d){li=(li+d+LB.length)%LB.length;lbShow()}
+lb.querySelector('.lbx').onclick=closeLB;lb.querySelector('.lbp').onclick=()=>stepLB(-1);lb.querySelector('.lbn').onclick=()=>stepLB(1);
+lb.onclick=e=>{if(e.target===lb)closeLB()};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')stepLB(-1);if(e.key==='ArrowRight')stepLB(1)});
+
+/* reels: lazy, visible-only playback */
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+const vio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{
+  const c=e.target,v=c.querySelector('video');
+  if(e.isIntersecting){
+    if(!v.getAttribute('src'))v.src=v.dataset.src;
+    if(REDUCED){c.classList.add('paused');return}
+    v.muted=true;
+    const p=v.play();if(p&&p.then)p.then(()=>c.classList.remove('paused')).catch(()=>c.classList.add('paused'));
+  }else v.pause();
+}),{rootMargin:'250px 0px'}):null;
+function renderVideos(V){
+  $('rT').textContent=V.title||'Reels & TikTok';$('rP').textContent=V.text||'';
+  const list=(V.videos||[]).filter(v=>v.cloud||v.src);
+  if(!list.length){$('vgrid').outerHTML='<p class="empty" id="vgrid">Videos coming soon.</p>';return}
+  $('vgrid').innerHTML='';
+  list.forEach(d=>{
+    const c=document.createElement(d.url?'a':'div');c.className='vcard paused';
+    if(d.url){c.href=d.url;c.target='_blank';c.rel='noopener noreferrer'}
+    if(d.title)c.setAttribute('aria-label',d.title);
+    if(d.poster)c.style.backgroundImage=`url("${d.poster}")`;
+    const v=document.createElement('video');
+    v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.setAttribute('muted','');v.setAttribute('playsinline','');
+    v.disablePictureInPicture=true;v.dataset.src=d.cloud||d.src;
+    if(d.poster)v.poster=d.poster;
+    c.appendChild(v);c.insertAdjacentHTML('beforeend','<span class="play" aria-hidden="true">▶</span>');
+    $('vgrid').appendChild(c);if(vio)vio.observe(c);else v.src=v.dataset.src;
+  });
+}
+function renderExpo(X){
+  $('xT').textContent=X.title||'Exhibitions & Trade Shows';$('xP').textContent=X.text||'';
+  $('xlist').innerHTML=(X.items||[]).map((it,i)=>{
+    const meta=[it.date,it.place].filter(Boolean).join(' · ');
+    return `<article class="xblock"><h3>${esc(it.name||'')}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:''}${it.text?`<p>${esc(it.text)}</p>`:''}${(it.photos&&it.photos.length)?`<div class="xphotos" data-x="${i}">${it.photos.map((u,j)=>`<img loading="lazy" src="${esc(u)}" alt="${esc(it.name||'')} — photo ${j+1}" data-j="${j}">`).join('')}</div>`:'<p class="empty" style="margin-top:14px">Photos coming soon.</p>'}</article>`}).join('');
+  document.querySelectorAll('.xphotos').forEach(g=>g.onclick=e=>{const im=e.target.closest('img');if(im)openLB(X.items[g.dataset.x].photos,+im.dataset.j)});
+}
+function renderStore(s){
+  if(!s||(!s.title&&!s.text))return;
+  $('store').hidden=false;$('storeT').textContent=s.title||'';$('storeP').textContent=s.text||'';
+  const im=s.images||[];$('storeImgs').innerHTML=im.map((u,j)=>`<img loading="lazy" src="${esc(u)}" alt="${esc(s.title||'Amazon Store')} — ${j+1}" data-j="${j}">`).join('');
+  $('storeImgs').onclick=e=>{const t=e.target.closest('img');if(t)openLB(im,+t.dataset.j)};
+}
 const bg=document.querySelector('.burger'),nv=document.querySelector('.nav');
 bg.onclick=()=>{const o=nv.classList.toggle('on');bg.classList.toggle('on',o);bg.setAttribute('aria-expanded',o)};
 nv.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('on');bg.classList.remove('on')}));
 
 function items(a){return (a||[]).map(e=>`<div class="item ${esc(e.color||'')}"><h3>${esc(e.title)}</h3>${e.meta?`<div class="meta">${esc(e.meta)}</div>`:''}<p>${esc(e.text||'')}</p></div>`).join('')}
-function render(S,P){
+function render(S,P,V,X){
   document.title=S.name+' — Portfolio';
   const T={hello:S.hello,name:S.name,year:S.year,ctitle:S.contact.title,ctext:S.contact.text,fl:S.footer_left,fr:S.footer_right};
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]||'');
@@ -310,12 +416,14 @@ function render(S,P){
   $('lead').textContent=S.amazon_lead;
   $('cgrid').innerHTML=S.categories.map((c,i)=>{
     const inner=`<small>${esc(c.label)}</small><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="soon">${esc(c.action)}</span>`;
-    if(c.link==='amazon')return `<button class="ccard" data-amz>${inner}</button>`;
-    if(c.link)return `<a class="ccard" href="${esc(c.link)}">${inner}</a>`;
+    if(VIEWS[c.link])return `<button class="ccard" data-view="${esc(c.link)}">${inner}</button>`;
+    if(c.link)return `<a class="ccard" href="${esc(c.link)}" target="_blank" rel="noopener noreferrer">${inner}</a>`;
     return `<article class="ccard">${inner}</article>`}).join('');
-  document.querySelectorAll('[data-amz]').forEach(b=>b.onclick=openAmazon);
+  document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>openView(b.dataset.view));
   $('stats').innerHTML=S.stats.map(s=>`<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
-  $('cbtn').textContent=S.contact.button;$('cbtn').href='mailto:'+S.contact.email;
+  $('cbtn').textContent=S.contact.button;
+  if(S.contact.button_url){$('cbtn').href=S.contact.button_url;$('cbtn').target='_blank';$('cbtn').rel='noopener noreferrer'}else $('cbtn').href='mailto:'+S.contact.email;
+  renderStore(P.store);renderVideos(V);renderExpo(X);route();
   DATA=P.products;$('grid').innerHTML='';
   DATA.forEach((d,i)=>{
     const b=document.createElement('button');b.className='pcard';
@@ -324,6 +432,7 @@ function render(S,P){
     b.innerHTML=`<img loading="lazy" src="${esc(cover)}" alt="${esc(d.name)}"><h3>${esc(d.name)}</h3><small>${n} sets · Amazon</small>`;
     b.onclick=()=>openM(i);$('grid').appendChild(b)});
 }
-Promise.all([fetch('/content/site.json').then(r=>r.json()),fetch('/content/products.json').then(r=>r.json())]).then(([S,P])=>render(S,P)).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Failed to load content: '+e+'</p>')});
+const J=u=>fetch(u).then(r=>r.json());
+Promise.all([J('/content/site.json'),J('/content/products.json'),J('/content/videos.json'),J('/content/exhibitions.json')]).then(([S,P,V,X])=>render(S,P,V,X)).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Failed to load content: '+e+'</p>')});
 </script>
 </body></html>

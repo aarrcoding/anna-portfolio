@@ -61,7 +61,7 @@ collections:
               - {label: "Метка", name: label, widget: string}
               - {label: "Заголовок", name: title, widget: string}
               - {label: "Описание", name: text, widget: text}
-              - {label: "Ссылка (пусто = просто карточка, amazon = открыть Amazon-проекты)", name: link, widget: string, required: false}
+              - {label: "Ссылка (пусто = просто карточка; amazon / reels / exhibitions = внутренняя страница; https://… = внешняя ссылка в новой вкладке)", name: link, widget: string, required: false}
               - {label: "Надпись внизу", name: action, widget: string}
           - label: "Цифры"
             name: stats
@@ -77,12 +77,20 @@ collections:
               - {label: "Текст", name: text, widget: string}
               - {label: "Кнопка", name: button, widget: string}
               - {label: "Email", name: email, widget: string}
+              - {label: "Ссылка кнопки (личный Instagram; пусто = написать на Email)", name: button_url, widget: string, required: false}
           - {label: "Футер слева", name: footer_left, widget: string}
           - {label: "Футер справа", name: footer_right, widget: string}
       - name: products
         label: "Amazon-проекты (товары и картинки)"
         file: content/products.json
         fields:
+          - label: "Кейс «Amazon Store» (большой блок сверху страницы)"
+            name: store
+            widget: object
+            fields:
+              - {label: "Название", name: title, widget: string}
+              - {label: "Описание", name: text, widget: text}
+              - {label: "Изображения нового дизайна (первое показывается крупнее всех)", name: images, widget: list, required: false, field: {label: "Картинка", name: v, widget: image}}
           - label: "Товары"
             name: products
             widget: list
@@ -93,3 +101,35 @@ collections:
               - {label: "A+ mobile", name: aplus_mobile, widget: list, required: false, field: {label: "Картинка", name: v, widget: image}}
               - {label: "Japan version", name: japan, widget: list, required: false, field: {label: "Картинка", name: v, widget: image}}
               - {label: "TikTok", name: tiktok, widget: list, required: false, field: {label: "Картинка", name: v, widget: image}}
+      - name: videos
+        label: "Видеопортфолио (Reels & TikTok)"
+        file: content/videos.json
+        fields:
+          - {label: "Заголовок страницы", name: title, widget: string}
+          - {label: "Описание", name: text, widget: text}
+          - label: "Видео (порядок меняется перетаскиванием, удалить — корзина у элемента)"
+            name: videos
+            widget: list
+            summary: "{{fields.title}} {{fields.url}}"
+            fields:
+              - {label: "Название (для себя, необязательно)", name: title, widget: string, required: false}
+              - {label: "Видео-файл MP4 (360×640, 24 fps, без звука, 300–700 КБ). Загрузить файл или вставить URL", name: src, widget: file, required: false, media_folder: /assets/videos, public_folder: /assets/videos}
+              - {label: "ИЛИ ссылка на видео из облака (Cloudinary и т.п.), если файл не загружен", name: cloud, widget: string, required: false}
+              - {label: "Обложка (статичная картинка до загрузки видео, 360×640)", name: poster, widget: image, required: false, media_folder: /assets/videos, public_folder: /assets/videos}
+              - {label: "Ссылка на оригинальную публикацию (Instagram / TikTok)", name: url, widget: string, required: false}
+      - name: exhibitions
+        label: "Выставки (Exhibitions & Trade Shows)"
+        file: content/exhibitions.json
+        fields:
+          - {label: "Заголовок страницы", name: title, widget: string}
+          - {label: "Описание", name: text, widget: text}
+          - label: "Выставки (порядок меняется перетаскиванием)"
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - {label: "Название", name: name, widget: string}
+              - {label: "Дата", name: date, widget: string, required: false}
+              - {label: "Место проведения", name: place, widget: string, required: false}
+              - {label: "Краткое описание", name: text, widget: text, required: false}
+              - {label: "Фотографии (порядок меняется перетаскиванием)", name: photos, widget: list, required: false, field: {label: "Фото", name: v, widget: image, media_folder: /assets/exhibitions, public_folder: /assets/exhibitions}}

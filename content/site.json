@@ -8,7 +8,7 @@
  "about": "**Hi! My name is Anna.** I'm a digital media student in Seoul and a freelance designer with 5+ years of experience. I create ==visual content, social media and presentations== that communicate a brand's message.\n\nI currently work as a Marketing Manager Assistant at **Bueno Bio**: I run three SNS channels, design A+ content and product pages for Amazon and YesStyle, shoot reels and collaborate with influencers.\n\nI speak Russian, English and Korean, so I can build content for several markets at once. I love K-beauty, culture and life in Korea.",
  "contacts": [
   {
-   "label": "✉ aarrwork@gmail.com",
+   "label": "aarrwork@gmail.com",
    "url": "mailto:aarrwork@gmail.com"
   },
   {
@@ -53,9 +53,7 @@
   "Figma",
   "Photoshop",
   "Illustrator",
-  "After Effects",
   "CapCut",
-  "Premiere Pro",
   "Canva",
   "Notion",
   "HTML / CSS",
@@ -76,22 +74,22 @@
   {
    "title": "Freelance Visual Content Designer",
    "meta": "Remote · Jul 2019 — present",
-   "text": "Brand identity and SNS kits for clients. 15+ PDF guides and presentations delivered in a week, Instagram templates, content packages, webinar and product launch materials.",
+   "text": "Brand identity and SNS kits for clients. 200+ PDF Guides and presentations delivered in a week, Instagram templates, content packages, webinar and product launch materials.",
    "color": ""
   }
  ],
  "education": [
   {
-   "title": "Seoul Women’s University",
-   "meta": "Digital Media · Mar — Dec 2025",
-   "text": "Visual communication, storytelling and presentation structure; tools and platforms for video, graphics and interactive content; audience growth strategies.",
-   "color": "rose"
+   "title": "Sungshin University",
+   "meta": "Business Administration · from Mar 2026",
+   "text": "Studying Business Administration with a focus on Marketing and New Product Planning, alongside Management, Human Resource Management, and Organizational Behavior.",
+   "color": ""
   },
   {
-   "title": "Soongsil University",
-   "meta": "Business Administration · from Mar 2026",
-   "text": "Management and marketing — to connect design with business goals.",
-   "color": ""
+   "title": "Seoul Women’s University",
+   "meta": "Digital Media · Mar — Dec 2025",
+   "text": "Visual communication, storytelling and presentation structure; tools and platforms for video, graphics and interactive content; audience growth strategies. Studied Digital Media with an in-depth focus on Visual Design, Adobe Photoshop, Motion Graphics, and C++ Programming.",
+   "color": "rose"
   },
   {
    "title": "Languages",
@@ -103,9 +101,9 @@
  "amazon_lead": "Amazon listings and A+ content for Bueno Bio — K-beauty products. Click a product to see the full set.",
  "categories": [
   {
-   "label": "MARKETPLACE",
-   "title": "Amazon A+ / YesStyle",
-   "text": "Listings and A+ content for 11 K-beauty products.",
+   "label": "MARKETPLACE · AMAZON & ESTYLE",
+   "title": "Amazon Store Design",
+   "text": "Product Listings and A+ Content for 11 Products, plus a Complete Amazon Store Redesign.",
    "link": "amazon",
    "action": "view ↗"
   },
@@ -113,27 +111,27 @@
    "label": "SOCIAL MEDIA",
    "title": "Reels & TikTok",
    "text": "Ideas, shooting and editing. 90,000 views on TikTok, 1–10K reactions on Instagram.",
-   "link": "",
-   "action": "coming soon"
+   "link": "reels",
+   "action": "view ↗"
   },
   {
    "label": "PRESENTATION",
-   "title": "PDF guides & pitches",
+   "title": "PDF Guides",
    "text": "Product and educational presentations for brands and creators.",
    "link": "",
    "action": "coming soon"
   },
   {
-   "label": "BRANDING",
-   "title": "SNS brand kits",
-   "text": "Templates, covers and visual identity for Instagram.",
-   "link": "",
-   "action": "coming soon"
+   "label": "INDUSTRY EVENTS",
+   "title": "Exhibitions & Trade Shows",
+   "text": "Participation in beauty industry exhibitions and professional trade shows, including Cosmobeauty Seoul and InterCHARM Korea.",
+   "link": "exhibitions",
+   "action": "view ↗"
   },
   {
    "label": "VIDEO",
-   "title": "Promo videos",
-   "text": "Product promo videos: CapCut, After Effects, Premiere.",
+   "title": "Product Promo Videos",
+   "text": "Product Promo Videos for Meta Spark Ads.",
    "link": "",
    "action": "coming soon"
   },
@@ -155,10 +153,6 @@
    "label": "SNS channels managed"
   },
   {
-   "value": "90K",
-   "label": "TikTok views"
-  },
-  {
    "value": "3",
    "label": "languages: RU · EN · KO"
   }
@@ -167,7 +161,8 @@
   "title": "any questions?",
   "text": "Write to me — let's discuss your project.",
   "button": "get in touch",
-  "email": "aarrwork@gmail.com"
+  "email": "aarrwork@gmail.com",
+  "button_url": ""
  },
  "footer_left": "Anna Rudina · Seoul",
  "footer_right": "Instagram @hanna.rudina · TikTok @hanna.korea"
