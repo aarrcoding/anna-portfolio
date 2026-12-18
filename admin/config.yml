@@ -90,7 +90,7 @@ collections:
             fields:
               - {label: "Название", name: title, widget: string}
               - {label: "Описание", name: text, widget: text}
-              - {label: "Изображения нового дизайна (первое показывается крупнее всех)", name: images, widget: list, required: false, field: {label: "Картинка", name: v, widget: image}}
+              - {label: "Изображения нового дизайна (показываются друг под другом; порядок меняется перетаскиванием)", name: images, widget: list, required: false, field: {label: "Картинка", name: v, widget: image}}
           - label: "Товары"
             name: products
             widget: list
