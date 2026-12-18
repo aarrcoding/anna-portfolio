@@ -209,12 +209,25 @@ a.vcard:hover{transform:translateY(-5px)}
 .xphotos img:hover{transform:scale(1.02)}
 @media(max-width:640px){.xblock{padding:20px 16px}.xphotos{grid-template-columns:repeat(2,1fr);gap:8px}}
 
+.gsub{font-family:Unbounded,sans-serif;font-weight:500;font-size:16px;margin:30px 0 14px}
+.gcovers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gpages{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;align-items:start}
+.gcovers img,.gpages img{width:100%;display:block;border-radius:14px;border:1px solid #0000001a;background:#fff;cursor:zoom-in;transition:.3s}
+.gcovers img{aspect-ratio:9/16;object-fit:cover}
+.gcovers img:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 12px 26px #0002}
+.gpages img:hover{transform:translateY(-4px);box-shadow:0 12px 26px #0002}
+@media(max-width:760px){.gcovers{grid-template-columns:repeat(2,1fr);gap:10px}.gpages{grid-template-columns:1fr;gap:12px}}
+
 .lb{position:fixed;inset:0;background:#232323f2;z-index:60;display:none;align-items:center;justify-content:center;padding:56px 14px}
 .lb.on{display:flex}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
 .lb button{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:var(--cream);color:var(--graphite);font-size:22px;cursor:pointer;line-height:1}
 .lbx{top:12px;right:12px}.lbp{left:12px;top:50%;transform:translateY(-50%)}.lbn{right:12px;top:50%;transform:translateY(-50%)}
 .lb.one .lbp,.lb.one .lbn{display:none}
+.lb img{cursor:zoom-in}
+.lb.zoom{overflow:auto;align-items:flex-start;justify-content:flex-start}
+.lb.zoom img{max-width:none;max-height:none;width:max(1000px,100%);margin:auto;cursor:zoom-out}
+.lb.zoom button{position:fixed}
 
 /* ---------- STATS ---------- */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;padding:0 56px 56px}
@@ -290,6 +303,12 @@ footer{background:var(--graphite);color:var(--sky);padding:22px 40px;font-size:1
     <button class="back" data-back>← all projects</button>
     <h2 class="script" id="rT"></h2><p class="lead" id="rP"></p><div class="vgrid" id="vgrid"></div>
   </div>
+  <div id="guides" hidden>
+    <button class="back" data-back>← all projects</button>
+    <h2 class="script" id="gT"></h2><p class="lead" id="gP"></p>
+    <h3 class="gsub">Guide covers</h3><div class="gcovers" id="gcovers"></div>
+    <h3 class="gsub">Video flow &amp; scripts</h3><div class="gpages" id="gpages"></div>
+  </div>
   <div id="expo" hidden>
     <button class="back" data-back>← all projects</button>
     <h2 class="script" id="xT"></h2><p class="lead" id="xP"></p><div id="xlist"></div>
@@ -330,7 +349,7 @@ function closeM(){modal.classList.remove('on');document.body.style.overflow=''}
 modal.querySelector('.mclose').onclick=closeM;
 modal.onclick=e=>{if(e.target===modal)closeM()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-const cats=$('cats'),VIEWS={amazon:$('amazon'),reels:$('reels'),exhibitions:$('expo')};
+const cats=$('cats'),VIEWS={amazon:$('amazon'),reels:$('reels'),guides:$('guides'),exhibitions:$('expo')};
 function setView(v){cats.hidden=!!VIEWS[v];Object.keys(VIEWS).forEach(k=>VIEWS[k].hidden=k!==v)}
 function openView(v){show('projects');setView(v);history.pushState(null,'','#'+v);window.scrollTo({top:$('work').offsetTop,behavior:'smooth'})}
 function closeView(){setView(null);history.pushState(null,'','#work');window.scrollTo({top:$('work').offsetTop,behavior:'smooth'})}
@@ -343,7 +362,8 @@ const lb=document.createElement('div');lb.className='lb';
 lb.innerHTML='<button class="lbx" aria-label="Close">✕</button><button class="lbp" aria-label="Previous">‹</button><img alt=""><button class="lbn" aria-label="Next">›</button>';
 document.body.appendChild(lb);
 let LB=[],li=0;const lbi=lb.querySelector('img');
-function lbShow(){lbi.src=LB[li]}
+function lbShow(){lb.classList.remove('zoom');lb.scrollTo(0,0);lbi.src=LB[li]}
+lbi.onclick=()=>lb.classList.toggle('zoom');
 function openLB(list,i){LB=list;li=i;lb.classList.toggle('one',list.length<2);lbShow();lb.classList.add('on');document.body.style.overflow='hidden'}
 function closeLB(){lb.classList.remove('on');lbi.removeAttribute('src');document.body.style.overflow=''}
 function stepLB(d){li=(li+d+LB.length)%LB.length;lbShow()}
@@ -387,6 +407,13 @@ function renderExpo(X){
     return `<article class="xblock"><h3>${esc(it.name||'')}</h3>${meta?`<div class="meta">${esc(meta)}</div>`:''}${it.text?`<p>${esc(it.text)}</p>`:''}${(it.photos&&it.photos.length)?`<div class="xphotos" data-x="${i}">${it.photos.map((u,j)=>`<img loading="lazy" src="${esc(u)}" alt="${esc(it.name||'')} — photo ${j+1}" data-j="${j}">`).join('')}</div>`:'<p class="empty" style="margin-top:14px">Photos coming soon.</p>'}</article>`}).join('');
   document.querySelectorAll('.xphotos').forEach(g=>g.onclick=e=>{const im=e.target.closest('img');if(im)openLB(X.items[g.dataset.x].photos,+im.dataset.j)});
 }
+function renderGuides(G){
+  $('gT').textContent=G.title||'PDF Guides';$('gP').textContent=G.text||'';
+  const all=[...(G.covers||[]),...(G.pages||[])];
+  const imgs=(list,from)=>list.map((u,j)=>`<img loading="lazy" src="${esc(u)}" alt="Guide ${from+j+1}" data-j="${from+j}">`).join('');
+  $('gcovers').innerHTML=imgs(G.covers||[],0);$('gpages').innerHTML=imgs(G.pages||[],(G.covers||[]).length);
+  ['gcovers','gpages'].forEach(id=>{const el=$(id);el.previousElementSibling.hidden=!el.children.length;el.onclick=e=>{const t=e.target.closest('img');if(t)openLB(all,+t.dataset.j)}});
+}
 function renderStore(s){
   if(!s||(!s.title&&!s.text))return;
   $('store').hidden=false;$('storeT').textContent=s.title||'';$('storeP').textContent=s.text||'';
@@ -398,7 +425,7 @@ bg.onclick=()=>{const o=nv.classList.toggle('on');bg.classList.toggle('on',o);bg
 nv.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('on');bg.classList.remove('on')}));
 
 function items(a){return (a||[]).map(e=>`<div class="item ${esc(e.color||'')}"><h3>${esc(e.title)}</h3>${e.meta?`<div class="meta">${esc(e.meta)}</div>`:''}<p>${esc(e.text||'')}</p></div>`).join('')}
-function render(S,P,V,X){
+function render(S,P,V,X,G){
   document.title=S.name+' — Portfolio';
   const T={hello:S.hello,name:S.name,year:S.year,ctitle:S.contact.title,ctext:S.contact.text,fl:S.footer_left,fr:S.footer_right};
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]||'');
@@ -422,7 +449,7 @@ function render(S,P,V,X){
   $('stats').innerHTML=S.stats.map(s=>`<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
   $('cbtn').textContent=S.contact.button;
   if(S.contact.button_url){$('cbtn').href=S.contact.button_url;$('cbtn').target='_blank';$('cbtn').rel='noopener noreferrer'}else $('cbtn').href='mailto:'+S.contact.email;
-  renderStore(P.store);renderVideos(V);renderExpo(X);route();
+  renderStore(P.store);renderVideos(V);renderExpo(X);renderGuides(G);route();
   DATA=P.products;$('grid').innerHTML='';
   DATA.forEach((d,i)=>{
     const b=document.createElement('button');b.className='pcard';
@@ -432,6 +459,6 @@ function render(S,P,V,X){
     b.onclick=()=>openM(i);$('grid').appendChild(b)});
 }
 const J=u=>fetch(u).then(r=>r.json());
-Promise.all([J('/content/site.json'),J('/content/products.json'),J('/content/videos.json'),J('/content/exhibitions.json')]).then(([S,P,V,X])=>render(S,P,V,X)).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Failed to load content: '+e+'</p>')});
+Promise.all([J('/content/site.json'),J('/content/products.json'),J('/content/videos.json'),J('/content/exhibitions.json'),J('/content/guides.json')]).then(([S,P,V,X,G])=>render(S,P,V,X,G)).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Failed to load content: '+e+'</p>')});
 </script>
 </body></html>

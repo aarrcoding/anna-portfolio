@@ -61,7 +61,7 @@ collections:
               - {label: "Метка", name: label, widget: string}
               - {label: "Заголовок", name: title, widget: string}
               - {label: "Описание", name: text, widget: text}
-              - {label: "Ссылка (пусто = просто карточка; amazon / reels / exhibitions = внутренняя страница; https://… = внешняя ссылка в новой вкладке)", name: link, widget: string, required: false}
+              - {label: "Ссылка (пусто = просто карточка; amazon / reels / guides / exhibitions = внутренняя страница; https://… = внешняя ссылка в новой вкладке)", name: link, widget: string, required: false}
               - {label: "Надпись внизу", name: action, widget: string}
           - label: "Цифры"
             name: stats
@@ -133,3 +133,11 @@ collections:
               - {label: "Место проведения", name: place, widget: string, required: false}
               - {label: "Краткое описание", name: text, widget: text, required: false}
               - {label: "Фотографии (порядок меняется перетаскиванием)", name: photos, widget: list, required: false, field: {label: "Фото", name: v, widget: image, media_folder: /assets/exhibitions, public_folder: /assets/exhibitions}}
+      - name: guides
+        label: "PDF Guides"
+        file: content/guides.json
+        fields:
+          - {label: "Заголовок страницы", name: title, widget: string}
+          - {label: "Описание", name: text, widget: text}
+          - {label: "Обложки гайдов (порядок меняется перетаскиванием)", name: covers, widget: list, required: false, field: {label: "Картинка", name: v, widget: image, media_folder: /assets/guides, public_folder: /assets/guides}}
+          - {label: "Страницы со сценариями", name: pages, widget: list, required: false, field: {label: "Картинка", name: v, widget: image, media_folder: /assets/guides, public_folder: /assets/guides}}

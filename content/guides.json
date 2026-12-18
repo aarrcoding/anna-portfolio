@@ -1,0 +1,20 @@
+{
+ "title": "PDF Guides",
+ "text": "Creator guides and content briefs for product campaigns: concept, video structure, scripts and key ingredients.",
+ "covers": [
+  "/assets/guides/pdrnsome-creator-guide.jpg",
+  "/assets/guides/ginseng-shampoo.jpg",
+  "/assets/guides/rice-routine.jpg",
+  "/assets/guides/anti-aging-cream.jpg",
+  "/assets/guides/volufiline-combo.jpg",
+  "/assets/guides/anti-age-combo.jpg",
+  "/assets/guides/anti-age-combo-red.jpg",
+  "/assets/guides/cleanser.jpg"
+ ],
+ "pages": [
+  "/assets/guides/body-oil-flow.jpg",
+  "/assets/guides/pdrnsome-flow.jpg",
+  "/assets/guides/toner-serum-spf-flow.jpg",
+  "/assets/guides/anti-wrinkle-flow.jpg"
+ ]
+}
