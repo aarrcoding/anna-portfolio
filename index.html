@@ -483,7 +483,7 @@ function render(S,P,V,X,G,M,N){
   $('heroPhoto').src=S.hero_photo;$('aboutPhoto').src=S.about_photo;
   $('tagline').innerHTML=esc(S.tagline).replace(/\n/g,'<br>');
   $('aboutText').innerHTML=S.about.split(/\n\s*\n/).map(p=>`<p>${md(p)}</p>`).join('');
-  $('contacts').innerHTML=S.contacts.map(c=>`<a class="pill" href="${esc(c.url)}">${esc(c.label)}</a>`).join('');
+  $('contacts').innerHTML=S.contacts.map(c=>`<a class="pill" href="${esc(c.url)}"${/^https?:/.test(c.url)?' target="_blank" rel="noopener noreferrer"':''}>${esc(c.label)}</a>`).join('');
   const sk=S.skills.map((s,i)=>`<div class="sk"><span class="n">(0${i+1})</span><div><h4>${esc(s.title)}</h4><p>${esc(s.text)}</p></div></div>`);
   const h=Math.ceil(sk.length/2);$('sk1').innerHTML=sk.slice(0,h).join('');$('sk2').innerHTML=sk.slice(h).join('');
   $('soft').innerHTML=S.soft_skills.map(x=>`<li>${esc(x)}</li>`).join('');
