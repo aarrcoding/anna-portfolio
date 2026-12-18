@@ -6,7 +6,7 @@
 ## Где что лежит
 - `content/site.json`: тексты, контакты, навыки, опыт, образование, карточки проектов, цифры, блок «Any questions?».
 - `content/products.json`: кейс Amazon Store (`store`) и товары Amazon.
-- `content/videos.json`: страница Reels & TikTok. `content/exhibitions.json`: выставки. `content/guides.json`: PDF Guides. `content/promo.json`: Product Promo Videos.
+- `content/videos.json`: страница Reels & TikTok. `content/exhibitions.json`: выставки. `content/guides.json`: PDF Guides. `content/promo.json`: Product Promo Videos. `content/influencers.json`: страница Influencer Marketing (отчёт за месяц).
 - `index.html`: весь дизайн, стили и скрипт. `admin/config.yml`: поля редактора (`backend` и `repo` не менять).
 - Новые загрузки из редактора: `assets/uploads/`, также `assets/guides/`, `assets/exhibitions/`, `assets/videos/`.
 

@@ -229,6 +229,21 @@ a.vcard:hover{transform:translateY(-5px)}
 .pimgs{display:grid;gap:18px}
 .pimgs img{width:100%;display:block;border-radius:14px;border:1px solid #0000001a;cursor:zoom-in}
 
+.report h3{font-size:clamp(20px,3vw,28px);margin-top:0}
+.report .period{font-weight:700}
+.report .rmeta{font-family:"JetBrains Mono",monospace;font-size:12px;opacity:.65;margin:4px 0 14px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0 34px}
+.metric{background:var(--sky);border-radius:18px;padding:20px 22px}
+.metric:nth-child(4n+2),.metric:nth-child(4n+3){background:var(--sage)}
+.metric b{display:block;font-family:Unbounded,sans-serif;font-weight:500;font-size:30px;margin-bottom:6px}
+.metric span{font-size:14px}
+.report h4{font-family:Unbounded,sans-serif;font-weight:500;font-size:16px;margin-bottom:8px}
+.growth{width:100%;border-collapse:collapse;font-size:14px}
+.growth th,.growth td{padding:11px 0 11px 10px;border-bottom:1px solid #0000001a;text-align:right}
+.growth th:first-child,.growth td:first-child{text-align:left;padding-left:0}
+.growth td:last-child{font-weight:700;color:var(--blue-dark)}
+@media(max-width:640px){.metrics{grid-template-columns:1fr}.growth{font-size:13px}}
+
 .lb{position:fixed;inset:0;background:#232323f2;z-index:60;display:none;align-items:center;justify-content:center;padding:56px 14px}
 .lb.on{display:flex}
 .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
@@ -323,6 +338,14 @@ footer{background:var(--graphite);color:var(--sky);padding:22px 40px;font-size:1
     <button class="back" data-back>← all projects</button>
     <h2 class="script" id="mT"></h2><p class="lead" id="mP"></p><div class="pimgs" id="pimgs"></div>
   </div>
+  <div id="infl" hidden>
+    <button class="back" data-back>← all projects</button>
+    <h2 class="script" id="iT"></h2><p class="lead" id="iP"></p>
+    <section class="case report"><h3 id="iH"></h3><p class="period" id="iPer"></p><p class="rmeta" id="iMeta"></p><p id="iSum"></p>
+      <div class="metrics" id="iMetrics"></div>
+      <h4 id="iTT"></h4><table class="growth"><thead><tr><th>Platform</th><th>Monthly views</th><th>Growth</th></tr></thead><tbody id="iRows"></tbody></table>
+    </section>
+  </div>
   <div id="expo" hidden>
     <button class="back" data-back>← all projects</button>
     <h2 class="script" id="xT"></h2><p class="lead" id="xP"></p><div id="xlist"></div>
@@ -364,7 +387,7 @@ function closeM(){modal.classList.remove('on');document.body.style.overflow=''}
 modal.querySelector('.mclose').onclick=closeM;
 modal.onclick=e=>{if(e.target===modal)closeM()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-const cats=$('cats'),VIEWS={amazon:$('amazon'),reels:$('reels'),guides:$('guides'),promo:$('promo'),exhibitions:$('expo')};
+const cats=$('cats'),VIEWS={amazon:$('amazon'),reels:$('reels'),guides:$('guides'),promo:$('promo'),exhibitions:$('expo'),influencers:$('infl')};
 function setView(v){cats.hidden=!!VIEWS[v];Object.keys(VIEWS).forEach(k=>VIEWS[k].hidden=k!==v);syncStats()}
 function openView(v){show('projects');setView(v);history.pushState(null,'','#'+v);window.scrollTo({top:$('work').offsetTop,behavior:'smooth'})}
 function closeView(){setView(null);history.pushState(null,'','#work');window.scrollTo({top:$('work').offsetTop,behavior:'smooth'})}
@@ -436,6 +459,12 @@ function renderPromo(M){
   const im=M.images||[];$('pimgs').innerHTML=im.map((u,j)=>`<img loading="lazy" src="${esc(u)}" alt="Promo video frame ${j+1}" data-j="${j}">`).join('');
   $('pimgs').onclick=e=>{const t=e.target.closest('img');if(t)openLB(im,+t.dataset.j)};
 }
+function renderInfl(N){
+  const T={iT:N.title,iP:N.text,iH:N.heading,iPer:N.period,iMeta:N.meta,iSum:N.summary,iTT:N.table_title};
+  Object.keys(T).forEach(k=>$(k).textContent=T[k]||'');
+  $('iMetrics').innerHTML=(N.metrics||[]).map(m=>`<div class="metric"><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join('');
+  $('iRows').innerHTML=(N.accounts||[]).map(a=>`<tr><td>${esc(a.platform)}</td><td>${esc(a.views)}</td><td>${esc(a.growth)}</td></tr>`).join('');
+}
 function renderStore(s){
   if(!s||(!s.title&&!s.text))return;
   $('store').hidden=false;$('storeT').textContent=s.title||'';$('storeP').textContent=s.text||'';
@@ -447,7 +476,7 @@ bg.onclick=()=>{const o=nv.classList.toggle('on');bg.classList.toggle('on',o);bg
 nv.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('on');bg.classList.remove('on')}));
 
 function items(a){return (a||[]).map(e=>`<div class="item ${esc(e.color||'')}"><h3>${esc(e.title)}</h3>${e.meta?`<div class="meta">${esc(e.meta)}</div>`:''}<p>${esc(e.text||'')}</p></div>`).join('')}
-function render(S,P,V,X,G,M){
+function render(S,P,V,X,G,M,N){
   document.title=S.name+' — Portfolio';
   const T={hello:S.hello,name:S.name,year:S.year,ctitle:S.contact.title,ctext:S.contact.text,fl:S.footer_left,fr:S.footer_right};
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]||'');
@@ -471,7 +500,7 @@ function render(S,P,V,X,G,M){
   $('stats').innerHTML=S.stats.map(s=>`<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
   $('cbtn').textContent=S.contact.button;
   if(S.contact.button_url){$('cbtn').href=S.contact.button_url;$('cbtn').target='_blank';$('cbtn').rel='noopener noreferrer'}else $('cbtn').href='mailto:'+S.contact.email;
-  renderStore(P.store);renderVideos(V);renderExpo(X);renderGuides(G);renderPromo(M);route();
+  renderStore(P.store);renderVideos(V);renderExpo(X);renderGuides(G);renderPromo(M);renderInfl(N);route();
   DATA=P.products;$('grid').innerHTML='';
   DATA.forEach((d,i)=>{
     const b=document.createElement('button');b.className='pcard';
@@ -482,6 +511,6 @@ function render(S,P,V,X,G,M){
 }
 // пути из редактора начинаются с "/"; делаем их относительными, чтобы сайт работал и в подпапке (GitHub Pages)
 const J=u=>fetch(u).then(r=>r.text()).then(t=>JSON.parse(t,(k,v)=>typeof v==='string'&&/^\/(assets|projects)\//.test(v)?v.slice(1):v));
-Promise.all([J('content/site.json'),J('content/products.json'),J('content/videos.json'),J('content/exhibitions.json'),J('content/guides.json'),J('content/promo.json')]).then(([S,P,V,X,G,M])=>render(S,P,V,X,G,M)).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Failed to load content: '+e+'</p>')});
+Promise.all([J('content/site.json'),J('content/products.json'),J('content/videos.json'),J('content/exhibitions.json'),J('content/guides.json'),J('content/promo.json'),J('content/influencers.json')]).then(([S,P,V,X,G,M,N])=>render(S,P,V,X,G,M,N)).catch(e=>{document.body.insertAdjacentHTML('afterbegin','<p style="padding:20px">Failed to load content: '+e+'</p>')});
 </script>
 </body></html>

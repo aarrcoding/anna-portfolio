@@ -61,7 +61,7 @@ collections:
               - {label: "Метка", name: label, widget: string}
               - {label: "Заголовок", name: title, widget: string}
               - {label: "Описание", name: text, widget: text}
-              - {label: "Ссылка (пусто = просто карточка; amazon / reels / guides / promo / exhibitions = внутренняя страница; https://… = внешняя ссылка в новой вкладке)", name: link, widget: string, required: false}
+              - {label: "Ссылка (пусто = просто карточка; amazon / reels / guides / promo / exhibitions / influencers = внутренняя страница; https://… = внешняя ссылка в новой вкладке)", name: link, widget: string, required: false}
               - {label: "Надпись внизу", name: action, widget: string}
           - label: "Цифры"
             name: stats
@@ -156,3 +156,29 @@ collections:
           - {label: "Заголовок страницы", name: title, widget: string}
           - {label: "Описание", name: text, widget: text}
           - {label: "Кадры из видео (порядок меняется перетаскиванием)", name: images, widget: list, required: false, field: {label: "Картинка", name: v, widget: image, media_folder: /assets/promo, public_folder: /assets/promo}}
+      - name: influencers
+        label: "Работа с инфлюенсерами"
+        file: content/influencers.json
+        fields:
+          - {label: "Заголовок страницы", name: title, widget: string}
+          - {label: "Описание", name: text, widget: text}
+          - {label: "Заголовок отчёта", name: heading, widget: string}
+          - {label: "Месяц и бренд", name: period, widget: string}
+          - {label: "Занятость", name: meta, widget: string}
+          - {label: "Итог месяца", name: summary, widget: text}
+          - label: "Цифры"
+            name: metrics
+            widget: list
+            summary: "{{fields.value}}"
+            fields:
+              - {label: "Число", name: value, widget: string}
+              - {label: "Подпись", name: label, widget: string}
+          - {label: "Заголовок таблицы", name: table_title, widget: string}
+          - label: "Таблица по аккаунтам"
+            name: accounts
+            widget: list
+            summary: "{{fields.platform}}"
+            fields:
+              - {label: "Площадка", name: platform, widget: string}
+              - {label: "Просмотры за месяц", name: views, widget: string}
+              - {label: "Рост", name: growth, widget: string}
