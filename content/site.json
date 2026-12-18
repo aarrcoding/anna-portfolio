@@ -158,11 +158,11 @@
   }
  ],
  "contact": {
-  "title": "any questions?",
-  "text": "Write to me — let's discuss your project.",
+  "title": "Any questions?",
+  "text": "Write to me on Telegram — let's discuss your project.",
   "button": "get in touch",
   "email": "aarrwork@gmail.com",
-  "button_url": ""
+  "button_url": "https://t.me/aarrdesign"
  },
  "footer_left": "Anna Rudina · Seoul",
  "footer_right": "Instagram @hanna.rudina · TikTok @hanna.korea"
